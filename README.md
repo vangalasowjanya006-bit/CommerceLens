@@ -7,7 +7,6 @@ End-to-end marketplace analytics platform transforming **99,441 European e-comme
 ![SQL](https://img.shields.io/badge/SQL-CTEs%20%7C%20Window%20Functions-0F766E?style=flat-square)
 ![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-K--Means%20RFM-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20DAX-F2C811?style=flat-square&logo=powerbi&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)
 
 ---
 
@@ -121,7 +120,6 @@ CommerceLens/
 ├── scripts/                 # Cleaning, EDA, RFM, ETL, SQL runner & validator
 ├── sql/                     # 5 PostgreSQL DDL, normalization & analysis scripts
 ├── config.example.py        # Template for local DB credentials
-├── LICENSE
 └── requirements.txt
 ```
 
@@ -146,13 +144,3 @@ python -m venv .venv
 ```
 
 Open `powerbi/CommerceLens_Dashboard.pbip` in **Power BI Desktop**, refresh against PostgreSQL (`localhost:5432`, database `commercelens`), and review [docs/POWERBI_SETUP_GUIDE.md](docs/POWERBI_SETUP_GUIDE.md).
-
-## Attribution
-
-- **Dataset:** Fecom Inc. E-Commerce Marketplace Orders Data (CRM) — [Kaggle](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- **Reference Implementation:** Original analytical foundation adapted from [elizaveta-gvozdina/marketplace-analytics](https://github.com/elizaveta-gvozdina/marketplace-analytics) (MIT License).
-- **Shared Foundation & CommerceLens Work:** CommerceLens builds on a shared analytical foundation from the MarketPulse project (core Python cleaning/EDA/RFM pipelines, PostgreSQL schema/views/queries, and star-schema/DAX definitions). CommerceLens adds independent branding and repository isolation, a dedicated `commercelens` PostgreSQL database, a redesigned 4-page Power BI executive layout and theme (dark pine-slate navigation rail, asymmetric page architectures, SLA gauge, updated chart pairings), activated table metric columns, and updated documentation.
-
-## License
-
-Code and documentation are released under the **MIT License** — see [LICENSE](LICENSE).

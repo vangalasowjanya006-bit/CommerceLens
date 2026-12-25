@@ -1,12 +1,10 @@
-# Dataset Instructions & Attribution
+# Dataset Instructions
 
 > **Note for GitHub Clones:** Raw and cleaned CSV files (`data/raw/*.csv` and `data/cleaned/*.csv`) are excluded via `.gitignore` to keep the repository lightweight. Download the source CSVs from Kaggle into `data/raw/` and run the cleaning and segmentation scripts below to reproduce `data/cleaned/`.
 
 ## Source Dataset
 - **Dataset:** Fecom Inc. E-Commerce Marketplace Orders Data (CRM)
 - **Kaggle Link:** https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data
-- **Dataset License:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-- **Reference Implementation Attribution:** Adapted from [elizaveta-gvozdina/marketplace-analytics](https://github.com/elizaveta-gvozdina/marketplace-analytics) (MIT License).
 
 ## Folder Structure
 - `data/raw/` — Original semicolon-delimited (`;`) CSV tables (8 files):
