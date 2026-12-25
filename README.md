@@ -1,71 +1,142 @@
 # CommerceLens
 
-An end-to-end e-commerce analytics project that transforms 99,441 marketplace orders into a normalized PostgreSQL database, RFM customer segments, and an interactive four-page Power BI dashboard.
+**E-Commerce Business Analytics**
 
-![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/Scikit--learn-K--Means-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power%20BI-DAX%20%7C%20PBIP-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+CommerceLens is an end-to-end e-commerce analytics project that analyzes 99,441 marketplace orders to understand sales performance, customer behaviour, product performance and delivery operations.
+
+The project combines Python for data preparation and analysis, PostgreSQL for data storage and SQL analysis, and Power BI for interactive business reporting.
 
 ## Project Overview
 
-CommerceLens brings eight raw European e-commerce CSV exports into a single analytics workflow. It covers data cleaning, exploratory analysis, customer segmentation, SQL reporting, and executive dashboards.
+E-commerce businesses generate large amounts of data through orders, customers, payments, products and deliveries. Understanding this data helps businesses identify sales trends, improve customer retention and monitor operational performance.
 
-The project answers four core business questions:
+CommerceLens processes eight raw marketplace CSV files and turns them into structured data that can be analyzed using Python and SQL and explored through Power BI dashboards.
 
-- How are revenue and order volume changing over time?
-- How much of the business depends on one-time versus repeat buyers?
-- Which customer segments generate the most revenue or risk churning?
-- How do seller dispatch and delivery delays affect customer ratings?
+The project focuses on four main areas:
+
+- **Sales Performance:** Understand revenue trends, order volume and payment patterns.
+- **Customer Analytics:** Study purchasing behaviour and identify valuable customer segments.
+- **Product and Seller Performance:** Analyze product categories, seller contribution and performance.
+- **Delivery Performance:** Evaluate delivery times, delays and their impact on customer reviews.
 
 ## Key Metrics
 
-| Metric | Value |
-| --- | ---: |
+| Metric | Result |
+|---|---:|
 | Total Orders | 99,441 |
+| Non-Canceled Orders | 98,816 |
 | Non-Canceled Revenue | €15,865,616.52 |
 | Average Order Value | €160.56 |
 | Segmented Active Buyers | 95,560 |
-| SQL Queries / BI Views | 10 / 4 |
-| Power BI Pages / DAX Measures | 4 / 31 |
+| Customer Segments | 6 |
+| SQL Analysis Queries | 10 |
+| Reusable SQL Views | 4 |
+| Power BI Dashboard Pages | 4 |
+| DAX Measures | 31 |
 | Average Delivery Time | 12.53 days |
 | Late Delivery Rate | 6.77% |
 
 ## Dataset
 
-This project uses the Fecom Inc. E-Commerce Marketplace Orders Data (CRM) from [Kaggle](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data). It covers September 2022 to September 2024 across eight semicolon-delimited CSV files: orders, order items, payments, reviews, products, sellers, customers, and geolocations.
+The project uses the **Fecom Inc. E-Commerce Marketplace Orders Data (CRM)** dataset, available on Kaggle.
 
-Raw and cleaned CSV files are excluded from Git. Download instructions are available in [data/README.md](data/README.md).
+**Dataset Source:** https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data
+
+The dataset covers September 2022 to September 2024 and contains eight CSV files:
+
+- Orders
+- Order Items
+- Payments
+- Reviews
+- Products
+- Sellers
+- Customers
+- Geolocations
+
+The dataset includes 99,441 orders, 112,650 order items, 103,886 payments, 99,223 reviews, 32,951 products and 3,095 sellers.
+
+Raw and cleaned CSV files are kept outside Git and must be downloaded separately before running the project.
 
 ## Technologies Used
 
-- Python, Pandas, NumPy, Matplotlib, Seaborn, and Jupyter Notebook for data preparation, analysis, and visualization
-- Scikit-learn (StandardScaler and K-Means) for customer segmentation
-- PostgreSQL 18 and SQL (3NF schema, CTEs, window functions, and views) for data warehousing and analysis
-- Power BI Desktop (PBIP, Star Schema, and DAX) for interactive reporting
+**Python:** Used for data cleaning, exploratory data analysis, data validation and generating analytical reports.
+
+**Pandas and NumPy:** Used to process, transform and analyze marketplace data.
+
+**Matplotlib and Seaborn:** Used to create visualizations and explore patterns in the data.
+
+**Scikit-learn:** Used for feature scaling and K-Means customer segmentation.
+
+**PostgreSQL:** Used to store the cleaned data in a structured relational database.
+
+**SQL:** Used for data analysis through joins, CTEs, window functions and reusable views.
+
+**Power BI:** Used to build interactive dashboards and present business insights through DAX measures.
 
 ## Project Workflow
 
+The project follows a complete data analytics workflow, starting with raw data and ending with interactive business dashboards.
+
 ```text
-Raw CSVs (8 tables)
-  -> Data Cleaning and Validation (Python)
-  -> Exploratory Analysis and RFM Segmentation
-  -> PostgreSQL Database and SQL Queries
-  -> Power BI Dashboard and Business Insights
+Raw Marketplace CSV Files
+           |
+           v
+Python Data Cleaning and Validation
+           |
+           v
+Exploratory Data Analysis
+           |
+           v
+RFM Analysis and K-Means Segmentation
+           |
+           v
+PostgreSQL Database
+           |
+           v
+SQL Queries and Business Analysis
+           |
+           v
+Power BI Dashboards
+           |
+           v
+Business Insights
 ```
 
 ## Key Analysis
 
 ### Python Data Preparation and EDA
 
-All eight raw tables were cleaned by standardizing timestamps, fixing geolocation formatting, removing unlinked customer records, and filling missing product categories. Foreign-key checks confirmed zero orphan records across every relationship before producing summary statistics and charts across sales, customers, products, sellers, and delivery.
+The eight CSV files are cleaned and prepared before analysis.
+
+The data preparation process includes:
+
+- Standardizing date and timestamp formats.
+- Cleaning and deduplicating geolocation records.
+- Removing customer records that cannot be linked to orders.
+- Handling missing product categories.
+- Cleaning review text and formatting issues.
+- Checking relationships between tables to identify invalid references.
+
+After cleaning, foreign-key validation confirmed zero orphan records across the project relationships.
+
+Exploratory Data Analysis was then performed to understand sales trends, customer activity, product performance, seller contribution and delivery patterns. Summary metrics and visualizations were generated from the analysis.
 
 ### Customer Segmentation (RFM + K-Means)
 
-Active buyers (95,560) were evaluated using Recency, Frequency, and Monetary metrics. The top 0.5% spenders were isolated as VIP Spenders, and the remaining buyers were grouped with K-Means (`k = 5`, selected using Elbow and Silhouette evaluation) into six segments:
+Customer segmentation helps identify different types of buyers based on their purchasing behaviour.
 
-| Segment | Buyers | Avg Spend | Revenue Share |
-| --- | ---: | ---: | ---: |
+CommerceLens uses **RFM analysis**:
+
+- **Recency:** How recently a customer placed an order.
+- **Frequency:** How many orders a customer placed.
+- **Monetary:** How much a customer spent.
+
+The top 0.5% of high-spending customers were identified separately as VIP Spenders. The remaining customers were grouped using K-Means clustering with five clusters.
+
+This produced six customer segments:
+
+| Customer Segment | Buyers | Average Spend | Revenue Share |
+|---|---:|---:|---:|
 | Recent High Spenders | 26,116 | €235.44 | 38.76% |
 | At-Risk High Spenders | 16,152 | €281.22 | 28.63% |
 | Recent Low Spenders | 27,178 | €62.32 | 10.68% |
@@ -73,86 +144,179 @@ Active buyers (95,560) were evaluated using Recency, Frequency, and Monetary met
 | VIP Spenders | 478 | €2,168.20 | 6.53% |
 | Loyal Repeat Buyers | 2,895 | €287.88 | 5.25% |
 
+These segments help distinguish high-value customers, repeat buyers, recently active customers and customers who may need retention attention.
+
 ### PostgreSQL and SQL
 
-Cleaned tables were loaded into a normalized PostgreSQL database (`commercelens`) with surrogate-key geolocation mapping. Four reusable BI views and ten SQL analysis queries cover monthly trends, repeat purchases, category performance, seller rankings, and delivery routes. Query outputs are documented in [reports/sql_analysis_results.md](reports/sql_analysis_results.md).
+The cleaned data is loaded into a PostgreSQL database named `commercelens`.
+
+The database uses a normalized relational structure to organize orders, customers, products, sellers, payments, reviews and delivery information.
+
+SQL analysis is used to answer business questions such as:
+
+- How does revenue change month by month?
+- Which customers make repeat purchases?
+- Which product categories generate the most revenue?
+- Which sellers contribute the most sales?
+- Which delivery routes experience more delays?
+
+The project includes four reusable analytical views and ten SQL analysis queries using joins, CTEs, window functions and other SQL techniques.
 
 ### Power BI and DAX
 
-A four-page Power BI report connects directly to PostgreSQL through a star schema with nine active relationships and 31 DAX measures. Measure definitions and validation targets are available in [docs/DAX_MEASURES.md](docs/DAX_MEASURES.md).
+Power BI is used to convert the analytical results into interactive dashboards.
+
+The report connects to PostgreSQL and uses a star schema with nine active relationships and 31 DAX measures.
+
+The dashboards provide a consolidated view of sales, customers, products, sellers and delivery performance.
 
 ## Power BI Dashboard
 
-The Power BI report includes four pages:
+The Power BI report contains four analytical pages:
 
-- Sales Performance
-- Customer Analytics
-- Product & Seller Analytics
-- Delivery Performance
-
-Two main pages are shown below. All four dashboard screenshots are available in [powerbi/screenshots/](powerbi/screenshots/).
+1. Sales Performance
+2. Customer Analytics
+3. Product & Seller Analytics
+4. Delivery Performance
 
 ### Sales Performance
 
-Shows revenue trends, order volume, payment methods, country contributions, and monthly year-over-year performance.
+This dashboard provides an overview of marketplace sales and order activity.
+
+It includes revenue trends, order volume, payment methods, country-wise revenue contribution, order status and year-over-year performance.
 
 ![Sales Performance Dashboard](powerbi/screenshots/01_sales_performance.png)
 
 ### Customer Analytics
 
-Shows retention KPIs, RFM segment positioning, customer versus revenue share, demographic revenue, and top customer countries.
+This dashboard focuses on customer purchasing behaviour and segmentation.
+
+It includes customer retention metrics, RFM segment analysis, customer and revenue comparisons, demographic information and customer country distribution.
 
 ![Customer Analytics Dashboard](powerbi/screenshots/02_customer_analytics.png)
 
+The other two dashboard screenshots, Product & Seller Analytics and Delivery Performance, are also available in the `powerbi/screenshots/` folder.
+
 ## Business Insights
 
-- Non-canceled revenue reached €15.87M across 98,816 orders (0.63% canceled), peaking in November 2023 (€1.19M) before leveling out around €0.98M to €1.16M per month in 2024. Credit cards generated 78.44% of revenue.
-- Repeat buying is low: 96.94% of buyers placed only one order (3.06% repeat rate). Converting Recent High Spenders (38.76% of revenue) into repeat customers offers the largest growth opportunity.
-- Revenue is concentrated in Germany (37.47%), France (13.40%), and the Netherlands (11.70%), which together represent 62.57% of total revenue. Health & Beauty led all 72 categories (€1.26M).
-- On-time deliveries (93.23%) averaged 4.29 / 5.0 review scores, while late deliveries (6.77%) dropped to 2.27 / 5.0. The Germany to France route recorded a 14.07% late delivery rate.
+The analysis highlights several important findings:
 
-Detailed findings and recommendations are in [reports/BUSINESS_INSIGHTS_REPORT.md](reports/BUSINESS_INSIGHTS_REPORT.md).
+**1. Revenue Performance**
+
+Non-canceled revenue reached approximately €15.87 million across 98,816 orders. Revenue peaked in November 2023 at approximately €1.19 million before stabilizing between €0.98 million and €1.16 million per month during much of 2024.
+
+Credit cards accounted for 78.44% of revenue.
+
+**2. Customer Retention**
+
+Approximately 96.94% of active buyers placed only one order, while the repeat buyer rate was 3.06%.
+
+Recent High Spenders contribute 38.76% of total revenue, making customer retention an important business opportunity.
+
+**3. Market and Product Performance**
+
+Germany, France and the Netherlands together contribute 62.57% of total revenue.
+
+Health & Beauty is the leading product category, generating approximately €1.26 million in revenue.
+
+**4. Delivery Performance**
+
+On-time deliveries account for 93.23% of orders and have an average review score of 4.29 out of 5.
+
+Late deliveries account for 6.77% of orders and have an average review score of 2.27 out of 5.
+
+The Germany-to-France delivery route has a late delivery rate of 14.07%.
 
 ## Project Structure
 
 ```text
 CommerceLens/
-├── data/                 # Dataset download guide
-├── docs/                 # DAX reference and Power BI setup guide
-├── notebooks/            # Cleaning, EDA, and RFM notebooks
-├── powerbi/              # PBIP report, semantic model, theme, screenshots
-├── reports/              # Insights report, SQL results, JSONs, figures
-├── scripts/              # Cleaning, EDA, RFM, ETL, and validation scripts
-├── sql/                  # Schema, normalization, views, and analysis queries
-├── config.example.py     # PostgreSQL configuration template
+│
+├── data/
+│   └── Dataset download instructions
+│
+├── notebooks/
+│   └── Data cleaning, EDA and RFM analysis
+│
+├── scripts/
+│   └── Python processing and validation scripts
+│
+├── sql/
+│   └── Database schema and analysis queries
+│
+├── powerbi/
+│   ├── CommerceLens_Dashboard.pbip
+│   ├── CommerceLens_Dashboard.Report/
+│   ├── CommerceLens_Dashboard.SemanticModel/
+│   ├── CommerceLens_Theme.json
+│   └── screenshots/
+│
+├── reports/
+│   └── Analysis results and visualizations
+│
+├── docs/
+│   └── Project documentation
+│
+├── config.example.py
 └── requirements.txt
 ```
 
 ## Getting Started
 
-1. Clone the repository and install dependencies.
+### 1. Clone the Repository
 
-   ```powershell
-   git clone https://github.com/vangalasowjanya006-bit/CommerceLens.git
-   cd CommerceLens
-   python -m venv .venv
-   .venv\Scripts\python.exe -m pip install -r requirements.txt
-   ```
+```powershell
+git clone https://github.com/vangalasowjanya006-bit/CommerceLens.git
+cd CommerceLens
+```
 
-2. Place the eight raw CSV files in `data/raw/` using [data/README.md](data/README.md), then run the Python scripts.
+### 2. Install Dependencies
 
-   ```powershell
-   .venv\Scripts\python.exe scripts\data_cleaning.py
-   .venv\Scripts\python.exe scripts\eda_analysis.py
-   .venv\Scripts\python.exe scripts\rfm_segmentation.py
-   ```
+Create a virtual environment and install the required Python packages.
 
-3. Copy `config.example.py` to `config.py` with your local PostgreSQL credentials, then load and validate the database.
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-   ```powershell
-   .venv\Scripts\python.exe scripts\load_to_postgres.py
-   .venv\Scripts\python.exe scripts\run_sql_analysis.py
-   .venv\Scripts\python.exe scripts\validate_project.py
-   ```
+### 3. Prepare the Dataset
 
-4. Open `powerbi/CommerceLens_Dashboard.pbip` in Power BI Desktop and refresh against PostgreSQL (`localhost:5432`, database `commercelens`). Setup details are in [docs/POWERBI_SETUP_GUIDE.md](docs/POWERBI_SETUP_GUIDE.md).
+Download the eight CSV files from the dataset source and place them inside:
+
+```text
+data/raw/
+```
+
+### 4. Run Data Processing
+
+Run the Python scripts in the following order:
+
+```powershell
+.venv\Scripts\python.exe scripts\data_cleaning.py
+.venv\Scripts\python.exe scripts\eda_analysis.py
+.venv\Scripts\python.exe scripts\rfm_segmentation.py
+```
+
+### 5. Configure PostgreSQL
+
+Make sure PostgreSQL is installed and running.
+
+Copy `config.example.py` to `config.py` and enter your local PostgreSQL connection details.
+
+Then load and validate the data:
+
+```powershell
+.venv\Scripts\python.exe scripts\load_to_postgres.py
+.venv\Scripts\python.exe scripts\run_sql_analysis.py
+.venv\Scripts\python.exe scripts\validate_project.py
+```
+
+### 6. Open the Power BI Dashboard
+
+Open the following file using Power BI Desktop:
+
+```text
+powerbi/CommerceLens_Dashboard.pbip
+```
+
+Connect to your local PostgreSQL database, refresh the data and explore all four dashboard pages.
