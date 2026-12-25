@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "CommerceLens_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "428c485d-8d76-4a86-ba63-7d3129bdc245"
+  }
+}

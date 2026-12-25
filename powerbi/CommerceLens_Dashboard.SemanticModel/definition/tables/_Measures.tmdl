@@ -1,0 +1,361 @@
+table _Measures
+	lineageTag: abefa526-f6d4-431b-a419-71fb0d0a49ae
+
+	measure 'Total Revenue' =
+			
+			CALCULATE(
+			    SUM('public vw_order_facts'[order_revenue]),
+			    'public vw_order_facts'[order_status] <> "canceled"
+			)
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: 59e66c9c-6d7a-4596-8939-72a035c8ee2d
+
+	measure 'Total Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			    'public vw_order_facts'[order_status] <> "canceled"
+			)
+		formatString: #,##0
+		displayFolder: 1. Sales
+		lineageTag: 83c74762-8844-410b-be0e-a8ce0653c05d
+
+	measure 'Average Order Value (AOV)' =
+			
+			DIVIDE([Total Revenue], [Total Orders], 0)
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: 86c1344a-0cd3-40fe-bdf3-57284fcb52f1
+
+	measure 'Cancellation Rate %' =
+			
+			VAR AllOrders =
+			    DISTINCTCOUNT('public vw_order_facts'[order_id])
+			VAR CanceledOrders =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			        'public vw_order_facts'[order_status] = "canceled"
+			    )
+			RETURN
+			    DIVIDE(CanceledOrders, AllOrders, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 1. Sales
+		lineageTag: a740cf5a-f422-4a7d-a30b-1c7cfce7f01d
+
+	measure 'Revenue PY' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    SAMEPERIODLASTYEAR('public calendar'[date])
+			)
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 1. Sales
+		lineageTag: a654505b-7458-4799-a7b9-6308854cd67e
+
+	measure 'Revenue YoY Growth %' =
+			
+			DIVIDE(
+			    [Total Revenue] - [Revenue PY],
+			    [Revenue PY],
+			    BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: 1. Sales
+		lineageTag: b22a2d61-5a28-4ae7-801b-4b990dd564e6
+
+	measure 'Unique Buyers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public vw_order_facts'[subscriber_id]),
+			    'public vw_order_facts'[order_status] <> "canceled"
+			)
+		formatString: #,##0
+		displayFolder: 2. Customer
+		lineageTag: afe30312-aeec-42a7-8e3d-4eb0ebe0d2ef
+
+	measure 'Orders per Customer (APC)' =
+			
+			DIVIDE([Total Orders], [Unique Buyers], 0)
+		formatString: 0.00
+		displayFolder: 2. Customer
+		lineageTag: d37fc46a-e6ff-448b-a435-55990a2fca4e
+
+	measure 'Segmented Customers' =
+			
+			DISTINCTCOUNT('public customer_segments'[subscriber_id])
+		formatString: #,##0
+		displayFolder: 2. Customer
+		lineageTag: 9756627f-3222-4f35-9358-ba94e901bbe6
+
+	measure 'Repeat Buyer Rate %' =
+			
+			VAR RepeatBuyers =
+			    CALCULATE(
+			        DISTINCTCOUNT('public customer_segments'[subscriber_id]),
+			        'public customer_segments'[frequency] > 1
+			    )
+			RETURN
+			    DIVIDE(RepeatBuyers, [Segmented Customers], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2. Customer
+		lineageTag: 149e27e1-8b29-46d2-9a2f-c076b64cf57a
+
+	measure 'Avg Customer Monetary' =
+			
+			AVERAGE('public customer_segments'[monetary])
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 2. Customer
+		lineageTag: 39f86c51-287c-47d8-abb0-59d78b6f6272
+
+	measure 'Avg Customer Recency (Days)' =
+			
+			AVERAGE('public customer_segments'[recency_days])
+		formatString: 0.00
+		displayFolder: 2. Customer
+		lineageTag: 5ffcba01-d11b-4e71-915a-7e1d52539ae0
+
+	measure 'Segment Customer Share %' =
+			
+			DIVIDE(
+			    [Segmented Customers],
+			    CALCULATE(
+			        [Segmented Customers],
+			        ALL('public customer_segments')
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2. Customer
+		lineageTag: 06dd7cfa-18f9-4252-bb4a-83a469de9580
+
+	measure 'Segment Revenue Share %' =
+			
+			DIVIDE(
+			    SUM('public customer_segments'[monetary]),
+			    CALCULATE(
+			        SUM('public customer_segments'[monetary]),
+			        ALL('public customer_segments')
+			    ),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 2. Customer
+		lineageTag: e706feda-757b-4261-aa19-2b8d46fdfc2e
+
+	measure 'Item Sales Revenue' =
+			
+			CALCULATE(
+			    SUM('public vw_delivery_items'[item_price]),
+			    'public vw_delivery_items'[order_status] <> "canceled"
+			)
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 3. Product & Seller
+		lineageTag: 0226e487-0923-4b12-9afa-b28c5aef8218
+
+	measure 'Units Sold' =
+			
+			CALCULATE(
+			    COUNTROWS('public vw_delivery_items'),
+			    'public vw_delivery_items'[order_status] <> "canceled"
+			)
+		formatString: #,##0
+		displayFolder: 3. Product & Seller
+		lineageTag: 11d2d4d0-d70b-4a30-8412-b4c0a95859df
+
+	measure 'Active Sellers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public vw_delivery_items'[seller_id]),
+			    'public vw_delivery_items'[order_status] <> "canceled"
+			)
+		formatString: #,##0
+		displayFolder: 3. Product & Seller
+		lineageTag: cb104fd8-7507-4703-a047-e0d0213c7f3a
+
+	measure 'Active Categories' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public products'[product_category_name]),
+			    CROSSFILTER(
+			        'public vw_delivery_items'[product_id],
+			        'public products'[product_id],
+			        BOTH
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 3. Product & Seller
+		lineageTag: bc5b00c2-de59-4e4a-9745-63a390607cb4
+
+	measure 'Avg Product Review Score' =
+			
+			CALCULATE(
+			    AVERAGE('public vw_delivery_items'[review_score]),
+			    'public vw_delivery_items'[order_status] <> "canceled"
+			)
+		formatString: 0.00
+		displayFolder: 3. Product & Seller
+		lineageTag: d462b874-ac51-40a8-8496-9347c4a86b22
+
+	measure 'Seller Late Shipment Rate %' =
+			
+			VAR LateItems =
+			    CALCULATE(
+			        COUNTROWS('public vw_delivery_items'),
+			        'public vw_delivery_items'[order_status] <> "canceled",
+			        'public vw_delivery_items'[seller_delivery_status] = "late_seller"
+			    )
+			RETURN
+			    DIVIDE(LateItems, [Units Sold], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 3. Product & Seller
+		lineageTag: 37b19371-f969-424b-9189-ccb713568417
+
+	measure 'Delivered Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			    'public vw_order_facts'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: 4. Delivery
+		lineageTag: d55c2017-988a-4d14-9bc6-38de2df23d98
+
+	measure 'Avg Delivery Days' =
+			
+			CALCULATE(
+			    AVERAGE('public vw_order_facts'[delivery_days]),
+			    'public vw_order_facts'[order_status] = "delivered"
+			)
+		formatString: 0.00
+		displayFolder: 4. Delivery
+		lineageTag: 657f056f-69d7-4c9d-8014-06d9b0dfb928
+
+	measure 'Median Delivery Days' =
+			
+			CALCULATE(
+			    MEDIAN('public vw_order_facts'[delivery_days]),
+			    'public vw_order_facts'[order_status] = "delivered"
+			)
+		formatString: 0.0
+		displayFolder: 4. Delivery
+		lineageTag: ce3c46b9-2e3a-49de-a70c-7a598f31f327
+
+	measure 'Late Delivery Rate (LDR) %' =
+			
+			VAR DeliveredWithDates =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			        'public vw_order_facts'[order_status] = "delivered",
+			        NOT ISBLANK('public vw_order_facts'[delivery_days])
+			    )
+			VAR LateCount =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			        'public vw_order_facts'[delivery_status] = "late_delivery"
+			    )
+			RETURN
+			    DIVIDE(LateCount, DeliveredWithDates, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4. Delivery
+		lineageTag: d2527d79-16df-4411-818f-2378d6422e75
+
+	measure 'On-Time Delivery Rate (ODR) %' =
+			
+			VAR DeliveredWithDates =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			        'public vw_order_facts'[order_status] = "delivered",
+			        NOT ISBLANK('public vw_order_facts'[delivery_days])
+			    )
+			VAR OnTimeCount =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_order_facts'[order_id]),
+			        'public vw_order_facts'[delivery_status] = "on_time"
+			    )
+			RETURN
+			    DIVIDE(OnTimeCount, DeliveredWithDates, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4. Delivery
+		lineageTag: a156f345-8654-4bdf-8427-efa45a160970
+
+	measure 'Avg Order Review Score' =
+			
+			AVERAGE('public vw_order_facts'[review_score])
+		formatString: 0.00
+		displayFolder: 4. Delivery
+		lineageTag: f42d9726-ffda-462e-aeb7-ab5baf278f52
+
+	measure 'Route Delivered Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('public vw_delivery_items'[order_id]),
+			    'public vw_delivery_items'[order_status] = "delivered"
+			)
+		formatString: #,##0
+		displayFolder: 4. Delivery
+		lineageTag: d6153d1a-38b8-4f21-a07b-4315f79c2a34
+
+	measure 'Route Late Delivery Rate %' =
+			
+			VAR RouteDeliveredWithDates =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_delivery_items'[order_id]),
+			        'public vw_delivery_items'[order_status] = "delivered",
+			        NOT ISBLANK('public vw_delivery_items'[delivery_days])
+			    )
+			VAR RouteLate =
+			    CALCULATE(
+			        DISTINCTCOUNT('public vw_delivery_items'[order_id]),
+			        'public vw_delivery_items'[delivery_status] = "late_delivery"
+			    )
+			RETURN
+			    DIVIDE(RouteLate, RouteDeliveredWithDates, 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 4. Delivery
+		lineageTag: 8d6e1ae7-df1f-41ca-b4ff-6e3e0cf5a1b2
+
+	measure 'Route Avg Delivery Days' =
+			
+			CALCULATE(
+			    AVERAGE('public vw_delivery_items'[delivery_days]),
+			    'public vw_delivery_items'[order_status] = "delivered"
+			)
+		formatString: 0.00
+		displayFolder: 4. Delivery
+		lineageTag: 7e9d9a5c-1a95-440d-aac6-9c2a0db07ad7
+
+	measure 'All Orders' =
+			
+			DISTINCTCOUNT('public vw_order_facts'[order_id])
+		formatString: #,##0
+		displayFolder: 1. Sales
+		lineageTag: 4c3a2c1e-8e4f-4a7d-9b3e-1f6d9e2a4b01
+
+	measure 'Avg Item Price' =
+			
+			DIVIDE([Item Sales Revenue], [Units Sold], 0)
+		formatString: €#,##0.00;-€#,##0.00;€#,##0.00
+		displayFolder: 3. Product & Seller
+		lineageTag: 7f92b4e1-2a58-49c3-8f1d-62a4b0c9d312
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 3f6db68f-a85f-4384-9743-b77bd997d341
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

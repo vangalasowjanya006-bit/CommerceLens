@@ -1,0 +1,44 @@
+{
+  "sales_performance": {
+    "total_orders_all_statuses": 99441,
+    "total_non_canceled_orders": 98816,
+    "total_delivered_orders": 96478,
+    "total_canceled_orders": 625,
+    "total_revenue_non_canceled": 15865616.52,
+    "total_revenue_delivered": 15422461.77,
+    "aov_non_canceled": 160.56,
+    "aov_delivered": 159.85,
+    "peak_month": "2023-11",
+    "peak_month_revenue": 1187224.36
+  },
+  "customer_behavior": {
+    "unique_active_subscribers": 95560,
+    "repeat_buyers_count": 2924,
+    "repeat_buyer_pct": 3.06,
+    "avg_orders_per_customer": 1.0341,
+    "top_country": "Germany",
+    "top_country_revenue": 5944401.85,
+    "median_customer_age": 36.0
+  },
+  "product_and_seller_performance": {
+    "total_categories": 72,
+    "total_items_sold_non_canceled": 112108,
+    "total_item_price_revenue": 13496408.43,
+    "total_freight_revenue": 2241259.09,
+    "top_category": "Health_Beauty",
+    "top_category_revenue": 1255695.13,
+    "active_sellers_count": 3056,
+    "top_seller_name": "GlobalDynamics",
+    "top_seller_revenue": 229237.63
+  },
+  "delivery_performance": {
+    "delivered_orders_with_dates": 96470,
+    "avg_delivery_days": 12.53,
+    "median_delivery_days": 10.0,
+    "late_deliveries": 6534,
+    "late_delivery_rate_pct": 6.77,
+    "on_time_delivery_rate_pct": 93.23,
+    "avg_review_on_time": 4.29,
+    "avg_review_late": 2.27
+  }
+}

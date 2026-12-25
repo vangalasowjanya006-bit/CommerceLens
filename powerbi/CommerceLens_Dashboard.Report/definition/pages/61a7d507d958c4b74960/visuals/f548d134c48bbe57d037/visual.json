@@ -1,0 +1,292 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f548d134c48bbe57d037",
+  "position": {
+    "x": 276,
+    "y": 678,
+    "z": 2300,
+    "height": 378,
+    "width": 800,
+    "tabOrder": 2300
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_delivery_items"
+                    }
+                  },
+                  "Property": "seller_country"
+                }
+              },
+              "queryRef": "public vw_delivery_items.seller_country",
+              "nativeQueryRef": "seller_country",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public vw_delivery_items"
+                    }
+                  },
+                  "Property": "customer_country"
+                }
+              },
+              "queryRef": "public vw_delivery_items.customer_country",
+              "nativeQueryRef": "customer_country",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Route Delivered Orders"
+                }
+              },
+              "queryRef": "_Measures.Route Delivered Orders",
+              "nativeQueryRef": "Route Delivered Orders",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Route Late Delivery Rate %"
+                }
+              },
+              "queryRef": "_Measures.Route Late Delivery Rate %",
+              "nativeQueryRef": "Route Late Delivery Rate %",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Route Avg Delivery Days"
+                }
+              },
+              "queryRef": "_Measures.Route Avg Delivery Days",
+              "nativeQueryRef": "Route Avg Delivery Days",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Route Delivered Orders"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "160D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "public vw_delivery_items.seller_country"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "160D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "public vw_delivery_items.customer_country"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "152D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Route Delivered Orders"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "160D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Route Late Delivery Rate %"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Route Avg Delivery Days"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top Delivery Routes (Seller → Customer)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "979113b162b4182c64ee",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public vw_delivery_items"
+              }
+            },
+            "Property": "seller_country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "79390f0eedc1d38ec6e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "public vw_delivery_items"
+              }
+            },
+            "Property": "customer_country"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6f31536a542ec7445d47",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Route Delivered Orders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3465df8157ea46524627",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Route Late Delivery Rate %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b51275baf83ae5e6374e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Route Avg Delivery Days"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

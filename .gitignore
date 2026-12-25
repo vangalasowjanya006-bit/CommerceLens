@@ -1,0 +1,33 @@
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local database credentials & environment variables
+.env
+.env.*
+config.py
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Raw & cleaned datasets (see data/README.md for Kaggle download instructions)
+data/raw/*.csv
+data/cleaned/*.csv
+
+# Power BI binaries, local caches & machine-specific security bindings
+*.pbix
+*.pbit
+*.pbix~
+*.pbit~
+*.pbix.cache
+**/.pbi/localSettings.json
+**/.pbi/*.abf
+
+# OS & editor files
+Thumbs.db
+.DS_Store
+*.log
+*.tmp

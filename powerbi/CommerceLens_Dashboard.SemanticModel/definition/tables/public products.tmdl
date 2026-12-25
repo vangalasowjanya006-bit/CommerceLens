@@ -1,0 +1,66 @@
+table 'public products'
+	lineageTag: d87a9725-7ba8-40d5-917c-e44264ee6119
+
+	column product_id
+		dataType: string
+		lineageTag: 3afd4c01-61da-4528-902d-23569227e1b6
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: 8625d160-6aab-447d-a821-0d0331eb8e2a
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_gr
+		dataType: int64
+		formatString: 0
+		lineageTag: be532852-09ac-4e5e-a2d8-f466733b58b9
+		summarizeBy: none
+		sourceColumn: product_weight_gr
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: f2563b52-9a85-4588-9eb3-4383a1d6ecbb
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: be264a0d-1590-4760-b626-a7a549c6fe53
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: int64
+		formatString: 0
+		lineageTag: 391d09e7-439b-4dc2-8f42-786fc82c4d03
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public products' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_products = Source{[Schema="public",Item="products"]}[Data]
+				in
+				    public_products
+
+	annotation PBI_ResultType = Table
+

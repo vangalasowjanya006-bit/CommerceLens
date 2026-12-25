@@ -1,0 +1,203 @@
+table 'public vw_order_facts'
+	lineageTag: 98946c79-c156-4d77-aff5-7a68f7e10577
+
+	column order_id
+		dataType: string
+		lineageTag: 27dacd31-5119-424b-ba89-c880a99c7177
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: 39e8e205-387c-42ef-b0e7-3a386c1e3562
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_trx_id
+		dataType: string
+		lineageTag: 3097896c-c202-4ca9-b470-ab6a9c067b67
+		summarizeBy: none
+		sourceColumn: customer_trx_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_age
+		dataType: int64
+		formatString: 0
+		lineageTag: 8beea330-c5af-4726-9b79-bcbfb0194d29
+		summarizeBy: sum
+		sourceColumn: customer_age
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_gender
+		dataType: string
+		lineageTag: 3aa5b180-905b-4e97-b8df-e8217ab5b584
+		summarizeBy: none
+		sourceColumn: customer_gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_geo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c4dd2ae8-318b-40c6-becd-a62c5c60d5cd
+		summarizeBy: none
+		sourceColumn: customer_geo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_country
+		dataType: string
+		lineageTag: 49413758-362b-486c-93e0-8045435999be
+		summarizeBy: none
+		sourceColumn: customer_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: d51c1946-1368-4a2a-9a46-e7a0e567eba5
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 8c3e30bf-5f6b-461a-a454-e438131f4bce
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 72294d7c-0f1f-48bb-9469-85188f464fc7
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_revenue
+		dataType: double
+		lineageTag: 2b6fc238-698e-4578-89a6-87721b84ac01
+		summarizeBy: sum
+		sourceColumn: order_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_subtotal
+		dataType: double
+		lineageTag: 3123208a-cd20-4771-ae02-6f75e392e80e
+		summarizeBy: sum
+		sourceColumn: item_subtotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_total
+		dataType: double
+		lineageTag: 7aa3fc1d-2827-4563-959c-a83e98d44bca
+		summarizeBy: sum
+		sourceColumn: freight_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ae8a31c-e34c-4f96-927a-4bf4e83aa8b9
+		summarizeBy: sum
+		sourceColumn: item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_payment_type
+		dataType: string
+		lineageTag: f0fbb38a-06eb-4489-bba6-c7a9c5ffd1ca
+		summarizeBy: none
+		sourceColumn: primary_payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column max_installments
+		dataType: int64
+		formatString: 0
+		lineageTag: da9f8dc1-de38-434b-9ae6-05b464ef05a7
+		summarizeBy: sum
+		sourceColumn: max_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b231bae-2af9-4657-a717-80443128eeb4
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_status
+		dataType: string
+		lineageTag: 9712ab92-c383-4ab5-956b-1b466620229d
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 930d39af-68c3-4c9c-bd2f-4f00d260e8e3
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_ahead_of_estimate
+		dataType: int64
+		formatString: 0
+		lineageTag: d5b4fbdc-df1d-4d46-8827-35c6a2d3da19
+		summarizeBy: sum
+		sourceColumn: days_ahead_of_estimate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age Group' =
+			
+			SWITCH(
+			    TRUE(),
+			    [customer_age] < 25, "18-24",
+			    [customer_age] <= 34, "25-34",
+			    [customer_age] <= 44, "35-44",
+			    [customer_age] <= 54, "45-54",
+			    "55+"
+			)
+		lineageTag: 43562ab1-26c2-48e6-9511-2b1002e97d69
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public vw_order_facts' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_vw_order_facts = Source{[Schema="public",Item="vw_order_facts"]}[Data]
+				in
+				    public_vw_order_facts
+

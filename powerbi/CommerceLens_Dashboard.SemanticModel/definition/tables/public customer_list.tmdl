@@ -1,0 +1,88 @@
+table 'public customer_list'
+	lineageTag: 33594fb3-3aec-4806-93dd-3a4e6beb5369
+
+	column customer_trx_id
+		dataType: string
+		lineageTag: 8d21ed92-8c83-4b45-9fb0-6a497331b25b
+		summarizeBy: none
+		sourceColumn: customer_trx_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: 251379c0-6ec4-4662-98a0-6948c1c58560
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscribe_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 592b012b-5352-4ea1-a667-a7e3232fccbe
+		summarizeBy: none
+		sourceColumn: subscribe_date
+
+		variation Variation
+			isDefault
+			relationship: 8017a95c-0cf7-412b-a107-3be72f6122e5
+			defaultHierarchy: LocalDateTable_33313ccb-f2f3-43bd-bfd9-e75dd23c464c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 26c54d44-4c40-403c-9f28-b50d05de1366
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: e878a358-cc9b-45dc-b853-9d8f70e48893
+			defaultHierarchy: LocalDateTable_2acaa61d-fa46-4d2a-8bab-dcc4cfbb9af1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: c949ca21-cf57-4501-87a0-2658f2ae5123
+		summarizeBy: sum
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 6becba64-4721-41de-ac9c-5599ccc129b7
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column geolocation_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 67474792-1cee-4db3-b9d2-c82f086003a7
+		summarizeBy: sum
+		sourceColumn: geolocation_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public customer_list' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_customer_list = Source{[Schema="public",Item="customer_list"]}[Data]
+				in
+				    public_customer_list
+
+	annotation PBI_ResultType = Table
+

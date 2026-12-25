@@ -1,0 +1,75 @@
+table 'public geolocations'
+	lineageTag: 42053b7f-727c-4966-8753-fc68f5a08279
+
+	column geo_postal_code
+		dataType: string
+		lineageTag: 89f631ec-6d99-4932-be6d-35072cc163ef
+		summarizeBy: none
+		sourceColumn: geo_postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_lat
+		dataType: double
+		lineageTag: 38cc7158-4d9f-4af0-8b8a-f58e3c7b4488
+		summarizeBy: sum
+		sourceColumn: geo_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geo_lon
+		dataType: double
+		lineageTag: 7721fb29-5b99-456f-a437-2511ac63f9ac
+		summarizeBy: sum
+		sourceColumn: geo_lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column geolocation_city
+		dataType: string
+		lineageTag: 586b025f-0b78-4cd0-a9e6-ab38f33b930d
+		summarizeBy: none
+		sourceColumn: geolocation_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_country
+		dataType: string
+		lineageTag: aa9099df-815d-4bc7-8e0c-227e074c21cc
+		summarizeBy: none
+		sourceColumn: geo_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column geolocation_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 11d34d4b-c8c8-4589-8bca-111180f60858
+		summarizeBy: none
+		sourceColumn: geolocation_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column geo_country_code
+		dataType: string
+		lineageTag: d412eb5e-0b76-44c4-89a8-91f553e59ab7
+		summarizeBy: none
+		sourceColumn: geo_country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public geolocations' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_geolocations = Source{[Schema="public",Item="geolocations"]}[Data]
+				in
+				    public_geolocations
+
+	annotation PBI_ResultType = Table
+

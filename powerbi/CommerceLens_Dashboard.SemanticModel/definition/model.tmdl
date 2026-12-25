@@ -1,0 +1,32 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public calendar","public vw_order_facts","public vw_delivery_items","public customer_segments","public customer_list","public geolocations","public products","public sellers_list","_Measures"]
+
+annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"33594fb3-3aec-4806-93dd-3a4e6beb5369","fromColumnLocalLineageTag":"67474792-1cee-4db3-b9d2-c82f086003a7","toTableLocalLineageTag":"42053b7f-727c-4966-8753-fc68f5a08279","toColumnLocalLineageTag":"11d34d4b-c8c8-4589-8bca-111180f60858"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"0ef8c429-cc6a-4be8-bc7a-2212959e7d0c","fromColumnLocalLineageTag":"f03d1009-24a4-4f7c-a3f2-3feb893c5308","toTableLocalLineageTag":"42053b7f-727c-4966-8753-fc68f5a08279","toColumnLocalLineageTag":"11d34d4b-c8c8-4589-8bca-111180f60858"}},"objectType":"Relationship"}]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'public calendar'
+ref table DateTableTemplate_fb6074bd-8b86-4fe3-9d23-ef8be01c63fe
+ref table 'public vw_order_facts'
+ref table 'public vw_delivery_items'
+ref table 'public customer_segments'
+ref table 'public customer_list'
+ref table LocalDateTable_33313ccb-f2f3-43bd-bfd9-e75dd23c464c
+ref table LocalDateTable_2acaa61d-fa46-4d2a-8bab-dcc4cfbb9af1
+ref table 'public geolocations'
+ref table 'public products'
+ref table 'public sellers_list'
+ref table _Measures
+
+ref cultureInfo en-IN
+

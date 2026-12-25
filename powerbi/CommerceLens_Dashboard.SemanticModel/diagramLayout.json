@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 125.83467364833818,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38305001469359,
+            "y": 25
+          },
+          "nodeIndex": "public calendar",
+          "nodeLineageTag": "57fad261-47a9-43d5-b82b-95a9ff510acd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38305001469359,
+            "y": -15.422348979922489
+          },
+          "nodeIndex": "public customer_list",
+          "nodeLineageTag": "33594fb3-3aec-4806-93dd-3a4e6beb5369",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3830500146937,
+            "y": 63
+          },
+          "nodeIndex": "public customer_segments",
+          "nodeLineageTag": "90a3826c-4e29-4b22-ba7c-13ec16ffb9a6",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318517,
+            "y": 17.422348979922617
+          },
+          "nodeIndex": "public geolocations",
+          "nodeLineageTag": "42053b7f-727c-4966-8753-fc68f5a08279",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3830500146937,
+            "y": 63
+          },
+          "nodeIndex": "public products",
+          "nodeLineageTag": "d87a9725-7ba8-40d5-917c-e44264ee6119",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 62.562761799676537
+          },
+          "nodeIndex": "public sellers_list",
+          "nodeLineageTag": "0ef8c429-cc6a-4be8-bc7a-2212959e7d0c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "public vw_delivery_items",
+          "nodeLineageTag": "b3b69fd3-b8cc-4bd9-8ce3-b4b26c05d243",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.3830500146937,
+            "y": 25
+          },
+          "nodeIndex": "public vw_order_facts",
+          "nodeLineageTag": "98946c79-c156-4d77-aff5-7a68f7e10577",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2222.3830500146937,
+            "y": 118.21117448996125
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "abefa526-f6d4-431b-a419-71fb0d0a49ae",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 40.052554724883258,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,48 @@
+relationship 8017a95c-0cf7-412b-a107-3be72f6122e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public customer_list'.subscribe_date
+	toColumn: LocalDateTable_33313ccb-f2f3-43bd-bfd9-e75dd23c464c.Date
+
+relationship e878a358-cc9b-45dc-b853-9d8f70e48893
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'public customer_list'.first_order_date
+	toColumn: LocalDateTable_2acaa61d-fa46-4d2a-8bab-dcc4cfbb9af1.Date
+
+relationship 5ada69de-d5db-58a7-86d3-02590e36509f
+	fromColumn: 'public vw_delivery_items'.order_date
+	toColumn: 'public calendar'.date
+
+relationship 8110adc8-af87-34e0-0a10-57c54da06efa
+	fromColumn: 'public vw_order_facts'.order_date
+	toColumn: 'public calendar'.date
+
+relationship 8fd345e2-f596-c603-d4b3-978915214238
+	fromColumn: 'public vw_order_facts'.customer_geo_id
+	toColumn: 'public geolocations'.geolocation_id
+
+relationship 52ce4452-7657-aa47-25d7-48fe735e0ff4
+	fromColumn: 'public vw_delivery_items'.customer_geo_id
+	toColumn: 'public geolocations'.geolocation_id
+
+relationship ddba9752-7a1d-7b97-b9ef-f2b1d3293bea
+	fromColumn: 'public vw_order_facts'.subscriber_id
+	toColumn: 'public customer_segments'.subscriber_id
+
+relationship a36e3937-1061-1f5c-0f0c-22cd694e75a8
+	fromColumn: 'public vw_delivery_items'.subscriber_id
+	toColumn: 'public customer_segments'.subscriber_id
+
+relationship 5803984b-49d1-6eb7-befc-ac58113a0dbd
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'public vw_order_facts'.customer_trx_id
+	toColumn: 'public customer_list'.customer_trx_id
+
+relationship 983484cf-6890-1793-b343-db74e7939c26
+	fromColumn: 'public vw_delivery_items'.product_id
+	toColumn: 'public products'.product_id
+
+relationship bd4e3ed2-0e28-7236-916f-0538e6e2c9ce
+	fromColumn: 'public vw_delivery_items'.seller_id
+	toColumn: 'public sellers_list'.seller_id
+

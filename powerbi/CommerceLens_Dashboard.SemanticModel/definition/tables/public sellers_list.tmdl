@@ -1,0 +1,39 @@
+table 'public sellers_list'
+	lineageTag: 0ef8c429-cc6a-4be8-bc7a-2212959e7d0c
+
+	column seller_id
+		dataType: string
+		lineageTag: a8bb3443-c9d5-4f2e-9d1f-0c51de420c23
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_name
+		dataType: string
+		lineageTag: 4d3d3e56-8bab-42d0-8bac-f1c54f4a1263
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column geolocation_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f03d1009-24a4-4f7c-a3f2-3feb893c5308
+		summarizeBy: none
+		sourceColumn: geolocation_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public sellers_list' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_sellers_list = Source{[Schema="public",Item="sellers_list"]}[Data]
+				in
+				    public_sellers_list
+
+	annotation PBI_ResultType = Table
+

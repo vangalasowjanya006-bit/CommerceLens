@@ -1,0 +1,158 @@
+table 'public calendar'
+	lineageTag: 57fad261-47a9-43d5-b82b-95a9ff510acd
+	dataCategory: Time
+
+	column date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 91202a71-27b5-4e0b-860a-566ff3e9adf5
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d0620912-8c4e-48e0-9bb1-1879227fdecc
+		summarizeBy: none
+		sourceColumn: month_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year_start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6eac174e-7dbf-46ba-b52c-cca894b855ac
+		summarizeBy: none
+		sourceColumn: year_start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 792bb3bf-d673-42eb-ac90-4fa7558454ba
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: e45c19cf-4b27-42e5-959f-e02f3d36ef1d
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_label
+		dataType: string
+		lineageTag: 4e25cd8a-9973-435d-8c75-3344b1c87cbb
+		summarizeBy: none
+		sourceColumn: quarter_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ef0fcaf-fea9-4101-ac55-57c47a00dd90
+		summarizeBy: sum
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: badd69be-0a10-4ca1-93db-f098d494bf04
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_short
+		dataType: string
+		lineageTag: 00cbfde6-673b-42d9-ace4-bc760af212bc
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_number
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_month
+		dataType: int64
+		formatString: 0
+		lineageTag: e95f3bc7-fc46-4f50-8b2a-85f3c44c1119
+		summarizeBy: sum
+		sourceColumn: day_of_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_of_week_iso
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e512931-f416-4963-8b49-171075319429
+		summarizeBy: sum
+		sourceColumn: day_of_week_iso
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: 626c45a6-c585-4574-8993-0da50d54f91a
+		summarizeBy: none
+		sourceColumn: day_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 811de13b-f4e7-4570-addf-e830b4250864
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_month
+		dataType: string
+		lineageTag: f1f46682-55bb-4505-a46a-9eaccb5ac8e7
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_year_label
+		dataType: string
+		lineageTag: f5c4ed94-21dc-48cb-8116-56103019d582
+		summarizeBy: none
+		sourceColumn: month_year_label
+		sortByColumn: year_month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public calendar' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_calendar = Source{[Schema="public",Item="calendar"]}[Data]
+				in
+				    public_calendar
+

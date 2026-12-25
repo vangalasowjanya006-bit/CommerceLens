@@ -1,0 +1,105 @@
+{
+  "reference_date": "2024-09-04",
+  "total_customers_segmented": 95560,
+  "vip_threshold_monetary_99_5_pct": 1479.06,
+  "chosen_k": 5,
+  "k_evaluation": [
+    {
+      "k": 2,
+      "inertia": 193513.14,
+      "silhouette_score": 0.7045
+    },
+    {
+      "k": 3,
+      "inertia": 128499.37,
+      "silhouette_score": 0.3561
+    },
+    {
+      "k": 4,
+      "inertia": 86632.32,
+      "silhouette_score": 0.3685
+    },
+    {
+      "k": 5,
+      "inertia": 70779.45,
+      "silhouette_score": 0.3459
+    },
+    {
+      "k": 6,
+      "inertia": 59728.9,
+      "silhouette_score": 0.3476
+    },
+    {
+      "k": 7,
+      "inertia": 50936.73,
+      "silhouette_score": 0.3594
+    },
+    {
+      "k": 8,
+      "inertia": 45317.21,
+      "silhouette_score": 0.3475
+    }
+  ],
+  "segment_profiles": [
+    {
+      "Customer_Segment": "Recent High Spenders",
+      "customers": 26116,
+      "avg_recency": 133.54,
+      "avg_frequency": 1.0,
+      "avg_monetary": 235.44,
+      "total_revenue": 6148831.89,
+      "customer_pct": 27.33,
+      "revenue_pct": 38.76
+    },
+    {
+      "Customer_Segment": "At-Risk High Spenders",
+      "customers": 16152,
+      "avg_recency": 391.85,
+      "avg_frequency": 1.0,
+      "avg_monetary": 281.22,
+      "total_revenue": 4542277.84,
+      "customer_pct": 16.9,
+      "revenue_pct": 28.63
+    },
+    {
+      "Customer_Segment": "Recent Low Spenders",
+      "customers": 27178,
+      "avg_recency": 138.67,
+      "avg_frequency": 1.0,
+      "avg_monetary": 62.32,
+      "total_revenue": 1693793.67,
+      "customer_pct": 28.44,
+      "revenue_pct": 10.68
+    },
+    {
+      "Customer_Segment": "Dormant Low Spenders",
+      "customers": 22741,
+      "avg_recency": 400.07,
+      "avg_frequency": 1.0,
+      "avg_monetary": 70.84,
+      "total_revenue": 1610891.83,
+      "customer_pct": 23.8,
+      "revenue_pct": 10.15
+    },
+    {
+      "Customer_Segment": "VIP Spenders",
+      "customers": 478,
+      "avg_recency": 246.16,
+      "avg_frequency": 1.09,
+      "avg_monetary": 2168.2,
+      "total_revenue": 1036401.76,
+      "customer_pct": 0.5,
+      "revenue_pct": 6.53
+    },
+    {
+      "Customer_Segment": "Loyal Repeat Buyers",
+      "customers": 2895,
+      "avg_recency": 228.48,
+      "avg_frequency": 2.11,
+      "avg_monetary": 287.88,
+      "total_revenue": 833419.53,
+      "customer_pct": 3.03,
+      "revenue_pct": 5.25
+    }
+  ]
+}

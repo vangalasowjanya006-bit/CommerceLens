@@ -1,0 +1,66 @@
+table 'public customer_segments'
+	lineageTag: 90a3826c-4e29-4b22-ba7c-13ec16ffb9a6
+
+	column subscriber_id
+		dataType: string
+		lineageTag: 18f326af-fa9d-420b-848c-3626c3876997
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_segment
+		dataType: string
+		lineageTag: d65e3523-8e97-480d-b110-363b4283d4d4
+		summarizeBy: none
+		sourceColumn: customer_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 15c861bf-b21e-47af-961f-f70cf2e0f0a0
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency
+		dataType: int64
+		formatString: 0
+		lineageTag: 34c22b51-da0d-4e87-9390-40bf7383df2c
+		summarizeBy: sum
+		sourceColumn: frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column monetary
+		dataType: double
+		lineageTag: 48ca714f-1e0e-476f-9a14-ef4c189f4154
+		summarizeBy: sum
+		sourceColumn: monetary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cluster_label
+		dataType: string
+		lineageTag: 6eaf0f99-a799-448b-bb55-6941bb4bcea6
+		summarizeBy: none
+		sourceColumn: cluster_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public customer_segments' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_customer_segments = Source{[Schema="public",Item="customer_segments"]}[Data]
+				in
+				    public_customer_segments
+
+	annotation PBI_ResultType = Table
+

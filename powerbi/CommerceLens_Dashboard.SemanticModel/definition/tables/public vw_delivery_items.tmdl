@@ -1,0 +1,201 @@
+table 'public vw_delivery_items'
+	lineageTag: b3b69fd3-b8cc-4bd9-8ce3-b4b26c05d243
+
+	column order_id
+		dataType: string
+		lineageTag: 42ecaf71-8654-496b-b58d-fe9cb1be1d88
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 46df8869-fbb1-483a-8b5d-deda32200032
+		summarizeBy: sum
+		sourceColumn: order_item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 1593a766-a1b1-4a43-a802-f07f15df059c
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: f20a050e-c152-4fdd-824a-2507c6f4a4a8
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 6ccfe607-c19c-4a57-a857-de6d9a271434
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_name
+		dataType: string
+		lineageTag: 87b5b5e8-bb77-4b76-bcde-e29019e3e321
+		summarizeBy: none
+		sourceColumn: seller_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_country
+		dataType: string
+		lineageTag: 60cec85a-5492-490c-9452-30c68ddc2a4c
+		summarizeBy: none
+		sourceColumn: seller_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: cc075b7e-477c-4399-8bf9-eaa53185b364
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_trx_id
+		dataType: string
+		lineageTag: 611134f1-0f83-40c0-98c1-e463c0a27fe8
+		summarizeBy: none
+		sourceColumn: customer_trx_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscriber_id
+		dataType: string
+		lineageTag: b675e6dc-069f-45bf-b6ef-fe41536df074
+		summarizeBy: none
+		sourceColumn: subscriber_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_geo_id
+		dataType: int64
+		formatString: 0
+		lineageTag: a7ba5dae-7840-407c-a83f-b5c9f731a20c
+		summarizeBy: none
+		sourceColumn: customer_geo_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_country
+		dataType: string
+		lineageTag: 95571d35-f64a-44ce-9c98-2d80aa1ae9e9
+		summarizeBy: none
+		sourceColumn: customer_country
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_city
+		dataType: string
+		lineageTag: d1f339de-c71a-4865-a2d7-b83a334e18cd
+		summarizeBy: none
+		sourceColumn: customer_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 8a303547-3435-4acd-bca0-a3781c26ded8
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a74ddaeb-8a18-474b-857c-338977c7b38e
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column item_price
+		dataType: double
+		lineageTag: 8d01173b-b330-477d-9eb1-2bd50079fa1d
+		summarizeBy: sum
+		sourceColumn: item_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column freight_value
+		dataType: double
+		lineageTag: f13405bd-5a2a-4fbd-bb91-c91f93c5830c
+		summarizeBy: sum
+		sourceColumn: freight_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_total
+		dataType: double
+		lineageTag: 5f7ce326-bc78-4edd-9606-577059ecefac
+		summarizeBy: sum
+		sourceColumn: line_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delivery_status
+		dataType: string
+		lineageTag: 47536d79-0fa9-42da-ae59-3c6d67643363
+		summarizeBy: none
+		sourceColumn: delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: bce4620d-e899-4eca-91ae-a9a001f0bed1
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_delivery_status
+		dataType: string
+		lineageTag: 72c31d28-5735-4cb1-b3c7-1f540ebe9fb7
+		summarizeBy: none
+		sourceColumn: seller_delivery_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 829e9c8e-3fbd-4d7d-ae70-9905668ef79f
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public vw_delivery_items' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "commercelens"),
+				    public_vw_delivery_items = Source{[Schema="public",Item="vw_delivery_items"]}[Data]
+				in
+				    public_vw_delivery_items
+
