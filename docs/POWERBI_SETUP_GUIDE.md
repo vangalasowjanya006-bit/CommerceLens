@@ -78,5 +78,5 @@ All 4 pages share a **CommerceLens Executive Analytics** shell: a `248px` **dark
 After refreshing `powerbi/CommerceLens_Dashboard.pbip` in Power BI Desktop, export screenshots of each page into `powerbi/screenshots/` using these exact filenames:
 - `powerbi/screenshots/01_sales_performance.png`
 - `powerbi/screenshots/02_customer_analytics.png`
-- `powerbi/screenshots/03_product_seller.png`
+- `powerbi/screenshots/03_product_seller_analytics.png`
 - `powerbi/screenshots/04_delivery_performance.png`

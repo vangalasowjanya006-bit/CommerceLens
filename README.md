@@ -1,363 +1,158 @@
-# CommerceLens – E-Commerce Business Analytics
+# CommerceLens — E-Commerce Business Analytics
 
-An end-to-end e-commerce analytics project using **Python, PostgreSQL, SQL, and Power BI** to analyze marketplace sales, customer behaviour, product performance, and delivery operations.
+End-to-end marketplace analytics platform transforming **99,441 European e-commerce orders** into a normalized PostgreSQL warehouse, RFM + K-Means customer segments, and a 4-page Power BI executive dashboard.
 
-CommerceLens transforms marketplace data into actionable business insights through data cleaning, exploratory analysis, SQL analytics, RFM-based customer segmentation, and interactive Power BI dashboards.
-
----
-
-## Key Metrics
-
-| Orders Analyzed | Non-Canceled Revenue | Customers Segmented | Customer Segments | SQL Queries | Power BI Pages | DAX Measures |
-|---:|---:|---:|---:|---:|---:|---:|
-| **99,441** | **€15.87M** | **95,560** | **6** | **10** | **4** | **31** |
+![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-CTEs%20%7C%20Window%20Functions-0F766E?style=flat-square)
+![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-K--Means%20RFM-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20DAX-F2C811?style=flat-square&logo=powerbi&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-059669?style=flat-square)
 
 ---
 
-## Business Problem
+## Project Overview
 
-E-commerce businesses generate large amounts of operational data across orders, customers, payments, products, sellers, reviews, and deliveries.
+CommerceLens integrates eight raw Fecom Inc. marketplace CSV exports into a single, validated analytics workflow. The project covers data quality enforcement in Python, 3NF warehousing and SQL analysis in PostgreSQL, behavioral customer segmentation via RFM + K-Means, and executive reporting in Power BI (`PBIP` / `PBIR` / `TMDL`).
 
-CommerceLens analyzes this data to answer important business questions:
+## Key Project Metrics
 
-- How is revenue performing over time?
-- Which countries and product categories generate the most revenue?
-- How many customers return to make repeat purchases?
-- Which customer segments contribute the most business value?
-- Which products and sellers perform best?
-- How do delivery delays affect customer satisfaction?
+| Metric | Value |
+|---|---:|
+| Total Orders (All Statuses) | **99,441** |
+| Non-Canceled Orders | **98,816** (`0.63%` cancellation rate) |
+| Non-Canceled Revenue | **€15,865,616.52** (`€160.56` AOV) |
+| Segmented Active Buyers | **95,560** (`6` customer segments) |
+| Analytical SQL Queries | **10** (+ `4` reusable BI views) |
+| Power BI Report | **4** pages / **31** DAX measures |
+| Average Delivery Time | **12.53 days** (median **10.0 days**) |
+| Late Delivery Rate (LDR) | **6.77%** (`93.23%` on-time) |
 
----
+## Business Problems Addressed
 
-## Project Objectives
-
-- Build a reliable data preparation and validation pipeline.
-- Organize marketplace data into a PostgreSQL analytical database.
-- Analyze sales, customers, products, sellers, and delivery performance.
-- Apply RFM analysis and K-Means clustering to understand customer segments.
-- Develop interactive Power BI dashboards for business reporting.
-- Translate analytical results into actionable business insights.
-
----
+- Diagnosing why monthly revenue plateaued in 2024 following strong 2023 growth.
+- Quantifying dependency on one-time versus repeat buyers across active customers.
+- Prioritizing high-value, recent, VIP, and at-risk customer cohorts for retention campaigns.
+- Evaluating category revenue concentration, product ratings, and seller late-shipment risk.
+- Measuring the customer satisfaction penalty caused by cross-border delivery delays.
 
 ## Dataset Overview
 
-- **Dataset:** Fecom Inc. E-Commerce Marketplace Orders Data (CRM)
-- **Source:** [Kaggle Dataset](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data)
-- **Coverage:** September 2022 – September 2024
-- **Format:** 8 relational CSV files
+- **Source:** Fecom Inc. E-Commerce Marketplace Orders Data (CRM) — [Kaggle](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data)
+- **Period:** September 2022 – September 2024 (European marketplace)
+- **Structure:** 8 semicolon-delimited CSV tables (`99,441` orders, `112,650` order items, `103,886` payments, `99,223` reviews, `32,951` products, `3,095` sellers, `99,441` linked customer records, `1,685` deduplicated geolocations).
 
-| Dataset | Records |
-|---|---:|
-| Orders | 99,441 |
-| Order Items | 112,650 |
-| Payments | 103,886 |
-| Reviews | 99,223 |
-| Products | 32,951 |
-| Sellers | 3,095 |
+Raw and cleaned CSVs are excluded via `.gitignore`; see [data/README.md](data/README.md) for download instructions.
 
-Raw and cleaned CSV files are excluded from Git. Refer to [data/README.md](data/README.md) for dataset download and setup instructions.
-
----
-
-## Technologies Used
-
-| Category | Technologies |
-|---|---|
-| Programming & Analysis | Python, Pandas, NumPy |
-| Data Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn, K-Means, StandardScaler |
-| Database | PostgreSQL 18 |
-| SQL | Joins, CTEs, Window Functions, Aggregations |
-| Business Intelligence | Power BI Desktop, DAX |
-| Data Modeling | 3NF, Analytical Views, Star Schema |
-| Development | Jupyter Notebook, Git, GitHub |
-
----
-
-## Project Workflow
+## Technical Workflow
 
 ```text
-Raw E-Commerce Dataset
-         |
-         v
-Python Data Cleaning
-         |
-         v
-Data Quality Validation
-         |
-   +-----+------+
-   |            |
-   v            v
-  EDA      RFM Analysis
-           & K-Means
-   |            |
-   +-----+------+
-         |
-         v
-PostgreSQL Database
-         |
-         v
-SQL Business Analysis
-         |
-         v
-Power BI Dashboards
-         |
-         v
-Business Insights
+8 Raw Fecom CSVs
+       │
+       ▼
+Python Cleaning & FK Validation (0 orphans)
+       │
+       ├──▶ EDA Summary JSON & 6 Charts
+       └──▶ RFM + K-Means Segmentation (95,560 buyers, 6 segments)
+       │
+       ▼
+PostgreSQL 18 (3NF Warehouse `commercelens` + 4 BI Views + 10 SQL Queries)
+       │
+       ▼
+Power BI PBIP Report (Star Schema, 31 DAX Measures, 4 Pages)
 ```
 
----
+## Key Analytical Work
 
-## Data Analysis
+- **Python Data Cleaning & EDA** (`scripts/data_cleaning.py`, `scripts/eda_analysis.py`): Normalized decimal commas in geolocations (`1,000,163 → 1,685`), removed unlinked subscriber rows lacking `Customer_Trx_ID`, filled missing product categories with `Unknown`, standardized ISO timestamps, collapsed embedded newlines in reviews, and verified **0 orphan foreign keys** across all 8 relationships. EDA metrics and 6 figures are saved under `reports/`.
+- **RFM & K-Means Segmentation** (`scripts/rfm_segmentation.py`): Computed buyer-level Recency, Frequency, and Monetary metrics (`reference_date: 2024-09-04`), isolated top 0.5% Monetary outliers (`> €1,479.06`) as **VIP Spenders**, and clustered the remaining `95,082` buyers with `StandardScaler` + `KMeans` (`k = 5`, evaluated over `k = 2..8` via Elbow Inertia and Silhouette Score).
 
-### 1. Data Cleaning and Preparation
+| Customer Segment | Buyers | Share | Avg Spend | Revenue Share |
+|---|---:|---:|---:|---:|
+| Recent High Spenders | 26,116 | 27.33% | €235.44 | 38.76% |
+| At-Risk High Spenders | 16,152 | 16.90% | €281.22 | 28.63% |
+| Recent Low Spenders | 27,178 | 28.44% | €62.32 | 10.68% |
+| Dormant Low Spenders | 22,741 | 23.80% | €70.84 | 10.15% |
+| VIP Spenders (Top 0.5%) | 478 | 0.50% | €2,168.20 | 6.53% |
+| Loyal Repeat Buyers | 2,895 | 3.03% | €287.88 | 5.25% |
 
-- Inspected and cleaned 8 raw CSV datasets.
-- Corrected data types and standardized timestamps.
-- Handled missing and inconsistent values.
-- Normalized geolocation records.
-- Validated relationships and foreign-key integrity.
-- Achieved zero orphan records across the 8 integrity checks.
+- **PostgreSQL & Analytical SQL** (`sql/01–05_*.sql`): Normalized geolocation lookups using a `BIGSERIAL` surrogate key (`geolocation_id`) joined on exact `(postal_code, city)` match, exposed 4 BI views (`calendar`, `vw_order_facts`, `vw_delivery_items`, `vw_customer_cohorts`), and executed 10 business queries using CTEs, `LAG`, `DENSE_RANK`, and `PERCENTILE_CONT`. Verified outputs are saved in [reports/sql_analysis_results.md](reports/sql_analysis_results.md).
+- **Power BI & DAX** (`powerbi/CommerceLens_Dashboard.pbip`): Uses a custom Deep Teal / Slate Cyan / Warm Amber executive shell with a dark pine-slate left navigation and filter rail, 9 active star-schema relationships, and 31 documented DAX measures ([docs/DAX_MEASURES.md](docs/DAX_MEASURES.md)).
 
-**Implementation:** [scripts/data_cleaning.py](scripts/data_cleaning.py)
+## Dashboard Previews
 
-### 2. Exploratory Data Analysis
+The Power BI project contains **four complete analytical pages** (*Sales Performance*, *Customer Analytics*, *Product & Seller Analytics*, and *Delivery Performance*). Two primary pages are featured below; all four exported PNGs are stored in [`powerbi/screenshots/`](powerbi/screenshots/).
 
-Analyzed:
+### Sales Performance
 
-- Revenue and order trends.
-- Geographic sales distribution.
-- Product and category performance.
-- Payment behaviour.
-- Delivery performance.
-- Customer purchasing patterns.
-
-Generated summary metrics and visualizations for further analysis.
-
-**Implementation:** [scripts/eda_analysis.py](scripts/eda_analysis.py)
-
-### 3. Customer Segmentation – RFM + K-Means
-
-- Applied Recency, Frequency, and Monetary analysis to understand customer purchasing behaviour.
-- Analyzed 95,560 active buyers.
-- Identified the top 0.5% spenders as VIP customers.
-- Applied `StandardScaler` and K-Means clustering to the remaining customer population.
-- Evaluated cluster counts using Elbow Inertia and Silhouette Score.
-- Produced six final customer segments, including the separately identified VIP group.
-
-| Customer Segment | Customers | Revenue Share |
-|---|---:|---:|
-| Recent High Spenders | 26,116 | 38.76% |
-| At-Risk High Spenders | 16,152 | 28.63% |
-| Recent Low Spenders | 27,178 | 10.68% |
-| Dormant Low Spenders | 22,741 | 10.15% |
-| VIP Spenders | 478 | 6.53% |
-| Loyal Repeat Buyers | 2,895 | 5.25% |
-
-**Implementation:** [scripts/rfm_segmentation.py](scripts/rfm_segmentation.py)
-
----
-
-## SQL Implementation
-
-Built a PostgreSQL analytical database with normalized tables, relationships, constraints, and reusable analytical views.
-
-The SQL analysis includes:
-
-- Multi-table JOINs.
-- Common Table Expressions.
-- Window functions.
-- Ranking and comparative analysis.
-- Date-based aggregations.
-- Customer and delivery analysis.
-- Data quality and integrity checks.
-
-### SQL Scripts
-
-| File | Purpose |
-|---|---|
-| [01_create_schema.sql](sql/01_create_schema.sql) | Creates database tables, constraints, indexes, and customer segments |
-| [02_normalize_geolocations.sql](sql/02_normalize_geolocations.sql) | Normalizes geolocation records |
-| [03_data_quality_and_orphans.sql](sql/03_data_quality_and_orphans.sql) | Validates data quality and referential integrity |
-| [04_bi_views.sql](sql/04_bi_views.sql) | Creates reusable analytical views |
-| [05_business_analysis.sql](sql/05_business_analysis.sql) | Contains 10 business analysis queries |
-
-Query results are documented in [reports/sql_analysis_results.md](reports/sql_analysis_results.md).
-
----
-
-## Power BI Dashboard
-
-The CommerceLens Power BI report contains four analytical pages, supported by a PostgreSQL data source, an organized semantic model, and 31 DAX measures.
-
-### 1. Sales Performance
-
-Analyzes revenue trends, order performance, payment distribution, and geographic sales contribution.
-
-**Key insights:**
-
-- €15.87M non-canceled revenue.
-- 98,816 non-canceled orders.
-- €160.56 average order value.
-- November 2023 recorded the highest monthly revenue.
-- Germany, France, and the Netherlands contributed 62.57% of revenue.
+*Stacked hero revenue KPI panel paired with the monthly revenue/order trajectory, geographic revenue ranking, fulfillment status mix, payment method share, and YoY growth table.*
 
 ![CommerceLens Sales Performance Dashboard](powerbi/screenshots/01_sales_performance.png)
 
-### 2. Customer Analytics
+### Customer Analytics
 
-Explores RFM segments, customer value, purchasing patterns, and repeat-customer behaviour.
-
-**Key insights:**
-
-- 95,560 segmented customers.
-- 3.06% repeat buyer rate.
-- Recent High Spenders contributed 38.76% of revenue.
-- 478 VIP customers contributed 6.53% of revenue.
+*RFM positioning bubble map (recency vs. average spend), grouped customer-vs-revenue share columns, retention KPI strip, RFM matrix, age/gender split, and top customer countries.*
 
 ![CommerceLens Customer Analytics Dashboard](powerbi/screenshots/02_customer_analytics.png)
 
-The complete Power BI project also includes **Product & Seller Analytics** and **Delivery Performance** pages. Both are available in the PBIP report and documented in [docs/POWERBI_SETUP_GUIDE.md](docs/POWERBI_SETUP_GUIDE.md).
+## Important Business Insights
 
----
+- **Revenue Plateau After Peak:** Revenue peaked in **November 2023 (€1,187,224.36 across 7,507 orders)** before stabilizing around **€0.98M–€1.16M/month** in Jan–Aug 2024. Credit cards generate **78.44%** of revenue.
+- **Retention Bottleneck:** **96.94%** (**92,636**) of active buyers placed only one order (**3.06%** repeat buyer rate, **1.03** orders/buyer). Converting **Recent High Spenders** (**38.76%** of revenue) is the largest growth opportunity.
+- **Market & Category Concentration:** **Germany** (**37.47%**), **France** (**13.40%**), and **Netherlands** (**11.70%**) generate **62.57%** of revenue. `Health_Beauty` (**€1,255,695.13**) leads **72** categories; **GlobalDynamics** (**€229,237.63**) leads **3,056** active sellers.
+- **Delivery Satisfaction Penalty:** On-time deliveries (**93.23%**) average **4.29 / 5.0** reviews compared to **2.27 / 5.0** for late deliveries (**6.77%**) — a **2.02-star drop**. Cross-border route `Germany → France` exhibits **14.07%** late deliveries.
 
-## Key Business Insights
-
-- **Revenue Performance:** Non-canceled revenue reached €15.87M, with November 2023 recording the highest monthly revenue.
-- **Customer Retention:** 96.94% of segmented customers placed only one order, highlighting a significant repeat-purchase opportunity.
-- **Customer Value:** Recent High Spenders contributed 38.76% of revenue, making customer retention an important business priority.
-- **Geographic Performance:** Germany, France, and the Netherlands generated 62.57% of total revenue.
-- **Delivery Performance:** Average delivery time was 12.53 days. Late deliveries received lower average review scores than on-time deliveries.
-
-For detailed findings, see [reports/BUSINESS_INSIGHTS_REPORT.md](reports/BUSINESS_INSIGHTS_REPORT.md).
-
----
+See [reports/BUSINESS_INSIGHTS_REPORT.md](reports/BUSINESS_INSIGHTS_REPORT.md) for prioritized recommendations.
 
 ## Project Structure
 
 ```text
 CommerceLens/
-│
-├── data/
-│   ├── raw/
-│   ├── cleaned/
-│   └── README.md
-│
-├── docs/
-│   ├── DAX_MEASURES.md
-│   └── POWERBI_SETUP_GUIDE.md
-│
-├── notebooks/
-│   ├── 01_data_cleaning_and_quality.ipynb
-│   ├── 02_exploratory_data_analysis.ipynb
-│   └── 03_rfm_kmeans_segmentation.ipynb
-│
+├── data/                    # Download guide (raw/cleaned CSVs gitignored)
+├── docs/                    # DAX_MEASURES.md & POWERBI_SETUP_GUIDE.md
+├── notebooks/               # 3 executed Jupyter notebooks (cleaning, EDA, RFM)
 ├── powerbi/
 │   ├── CommerceLens_Dashboard.pbip
 │   ├── CommerceLens_Dashboard.Report/
 │   ├── CommerceLens_Dashboard.SemanticModel/
 │   ├── CommerceLens_Theme.json
-│   └── screenshots/
-│
-├── reports/
-│   ├── figures/
-│   ├── BUSINESS_INSIGHTS_REPORT.md
-│   ├── data_cleaning_summary.json
-│   ├── eda_summary.json
-│   ├── rfm_summary.json
-│   └── sql_analysis_results.md
-│
-├── scripts/
-│   ├── data_cleaning.py
-│   ├── eda_analysis.py
-│   ├── rfm_segmentation.py
-│   ├── load_to_postgres.py
-│   ├── run_sql_analysis.py
-│   └── validate_project.py
-│
-├── sql/
-│   ├── 01_create_schema.sql
-│   ├── 02_normalize_geolocations.sql
-│   ├── 03_data_quality_and_orphans.sql
-│   ├── 04_bi_views.sql
-│   └── 05_business_analysis.sql
-│
-├── .gitignore
-├── config.example.py
+│   └── screenshots/         # All 4 exported dashboard PNGs
+├── reports/                 # Insights report, SQL results, JSONs & 9 figures
+├── scripts/                 # Cleaning, EDA, RFM, ETL, SQL runner & validator
+├── sql/                     # 5 PostgreSQL DDL, normalization & analysis scripts
+├── config.example.py        # Template for local DB credentials
 ├── LICENSE
-├── README.md
 └── requirements.txt
 ```
 
----
-
 ## Installation and Execution
 
-### 1. Clone the repository
-
-```bash
+```powershell
+# 1. Clone and install dependencies
 git clone https://github.com/vangalasowjanya006-bit/CommerceLens.git
 cd CommerceLens
-```
-
-### 2. Set up Python environment
-
-```powershell
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Place the 8 Fecom CSVs into data/raw/ (see data/README.md) and run Python pipelines
+.venv\Scripts\python.exe scripts\data_cleaning.py
+.venv\Scripts\python.exe scripts\eda_analysis.py
+.venv\Scripts\python.exe scripts\rfm_segmentation.py
+
+# 3. Copy config.example.py to config.py with local PostgreSQL credentials, then load & verify
+.venv\Scripts\python.exe scripts\load_to_postgres.py
+.venv\Scripts\python.exe scripts\run_sql_analysis.py
+.venv\Scripts\python.exe scripts\validate_project.py
 ```
 
-### 3. Prepare the dataset
+Open `powerbi/CommerceLens_Dashboard.pbip` in **Power BI Desktop**, refresh against PostgreSQL (`localhost:5432`, database `commercelens`), and review [docs/POWERBI_SETUP_GUIDE.md](docs/POWERBI_SETUP_GUIDE.md).
 
-Download the dataset from [Kaggle](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data) and place the 8 raw CSV files inside `data/raw/`.
+## Attribution
 
-Refer to [data/README.md](data/README.md) for file details.
+- **Dataset:** Fecom Inc. E-Commerce Marketplace Orders Data (CRM) — [Kaggle](https://www.kaggle.com/datasets/cemeraan/fecom-inc-e-com-marketplace-orders-data-crm/data), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- **Reference Implementation:** Original analytical foundation adapted from [elizaveta-gvozdina/marketplace-analytics](https://github.com/elizaveta-gvozdina/marketplace-analytics) (MIT License).
+- **Shared Foundation & CommerceLens Work:** CommerceLens builds on a shared analytical foundation from the MarketPulse project (core Python cleaning/EDA/RFM pipelines, PostgreSQL schema/views/queries, and star-schema/DAX definitions). CommerceLens adds independent branding and repository isolation, a dedicated `commercelens` PostgreSQL database, a redesigned 4-page Power BI executive layout and theme (dark pine-slate navigation rail, asymmetric page architectures, SLA gauge, updated chart pairings), activated table metric columns, and updated documentation.
 
-### 4. Run Python analysis
+## License
 
-```powershell
-python scripts/data_cleaning.py
-python scripts/eda_analysis.py
-python scripts/rfm_segmentation.py
-```
-
-### 5. Configure PostgreSQL
-
-Create a local `config.py` using [config.example.py](config.example.py) and configure your PostgreSQL credentials.
-
-Alternatively, configure the appropriate PostgreSQL environment variables.
-
-Then execute:
-
-```powershell
-python scripts/load_to_postgres.py
-python scripts/run_sql_analysis.py
-python scripts/validate_project.py
-```
-
-### 6. Open Power BI
-
-Open [powerbi/CommerceLens_Dashboard.pbip](powerbi/CommerceLens_Dashboard.pbip) using Power BI Desktop.
-
-Refresh the PostgreSQL data source and verify the dashboard measures and visuals.
-
-Refer to [docs/POWERBI_SETUP_GUIDE.md](docs/POWERBI_SETUP_GUIDE.md) for detailed instructions.
-
----
-
-## Future Improvements
-
-- Automated data refresh and scheduled ETL.
-- Advanced customer retention and cohort analysis.
-- Customer lifetime value analysis.
-- Delivery delay risk prediction.
-- Improved forecasting using additional historical data.
-
----
-
-## License & Attribution
-
-- Code & documentation are licensed under the MIT License — see [LICENSE](LICENSE) (includes attribution to the original `marketplace-analytics` reference repository and shared MarketPulse project foundation).
-- The underlying **Fecom Inc. E-Commerce Marketplace Orders Data (CRM)** dataset is licensed separately under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Code and documentation are released under the **MIT License** — see [LICENSE](LICENSE).

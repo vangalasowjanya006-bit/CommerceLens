@@ -134,7 +134,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "182D"
+                  "Value": "154D"
                 }
               }
             }
@@ -148,7 +148,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "128D"
+                  "Value": "116D"
                 }
               }
             }
@@ -162,7 +162,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "96D"
+                  "Value": "82D"
                 }
               }
             }
@@ -176,7 +176,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "112D"
+                  "Value": "96D"
                 }
               }
             }
@@ -190,7 +190,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "128D"
+                  "Value": "120D"
                 }
               }
             }
@@ -204,7 +204,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "134D"
+                  "Value": "126D"
                 }
               }
             }
@@ -216,7 +216,41 @@
       ],
       "columnHeaders": [
         {
-          "properties": {}
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8.5D"
+                }
+              }
+            }
+          }
         }
       ]
     },
